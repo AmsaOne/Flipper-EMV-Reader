@@ -99,7 +99,7 @@ For **official firmware** instead of Momentum, omit `--index-url`. uFBT will pul
 
 ### Build
 
-The repo includes `build.ps1` which handles the source shared library sync:
+The repo includes `build.ps1` for Windows and `build.sh` for Linux/macOS. Both handle the source shared library sync.
 
 ```powershell
 # From the repo root:
@@ -107,6 +107,15 @@ The repo includes `build.ps1` which handles the source shared library sync:
 .\build.ps1 -Flash     # build + push to Flipper + launch
 .\build.ps1 -Clean     # full rebuild
 .\build.ps1 -NoSync    # skip the _shared\ → emv_reader\ sync (advanced)
+```
+
+On Linux or macOS, run the Bash script from the repository root (or invoke it by path):
+
+```bash
+./build.sh             # build only
+./build.sh -Flash      # build + push to Flipper + launch
+./build.sh -Clean      # clean, then build
+./build.sh -NoSync     # skip the _shared/ → emv_reader/ sync (advanced)
 ```
 
 After a successful build, the .fap appears in:
